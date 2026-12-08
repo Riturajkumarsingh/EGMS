@@ -11,13 +11,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
+  max-width: 100%;
   min-height: 46px;
-  padding: 0.8rem 1.6rem;
+  padding: 0.8rem 1.45rem;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.3;
   letter-spacing: 0.01em;
+  text-align: center;
   border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
   overflow: hidden;
@@ -27,6 +29,10 @@
     border-color var(--duration-base) ease,
     color var(--duration-base) ease,
     box-shadow var(--duration-base) ease;
+  white-space: normal;
+}
+
+.btn--header-cta {
   white-space: nowrap;
 }
 
@@ -1800,14 +1806,18 @@
 
 /* Polished Empty State */
 .uni-empty {
-  padding: clamp(2.25rem, 5vw, 3.75rem);
+  padding: clamp(1.35rem, 4vw, 3.75rem);
   border-radius: var(--radius-xl);
   background: var(--color-pure-white);
   border: 1px dashed var(--color-border-strong);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 2rem;
+  gap: clamp(1.5rem, 3vw, 2rem);
   align-items: center;
+}
+
+.uni-empty > * {
+  min-width: 0;
 }
 
 .uni-empty__icon {
@@ -1838,7 +1848,8 @@
 }
 
 .uni-empty__panel {
-  padding: 1.6rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 1.6rem);
   border-radius: var(--radius-lg);
   background: var(--color-bg-light);
   border: 1px solid var(--color-border);
@@ -1857,6 +1868,11 @@
   font-family: var(--font-ui);
   font-size: 0.9rem;
   color: var(--color-deep-burgundy);
+}
+
+.uni-empty__list span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .uni-empty__list svg {
@@ -2065,6 +2081,10 @@
   align-items: center;
 }
 
+.counselling-grid > * {
+  min-width: 0;
+}
+
 .counselling-aside h2 {
   color: var(--color-pure-white);
   margin-bottom: 1rem;
@@ -2084,11 +2104,16 @@
 
 .counselling-benefits li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   font-family: var(--font-ui);
   font-size: 0.94rem;
   color: var(--color-pure-white);
+}
+
+.counselling-benefits span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .counselling-benefits svg {
@@ -2096,26 +2121,29 @@
   height: 18px;
   color: var(--color-coral-pink);
   flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .counselling-direct {
-  padding: 1.25rem 1.4rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 231, 234, 0.16);
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 1.75rem;
+  gap: 0.85rem 1.5rem;
 }
 
 .counselling-direct a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  max-width: 100%;
   font-family: var(--font-ui);
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-pure-white);
+  overflow-wrap: anywhere;
 }
 
 .counselling-direct a:hover {
@@ -2126,20 +2154,23 @@
   width: 16px;
   height: 16px;
   color: var(--color-coral-pink);
+  flex-shrink: 0;
 }
 
 /* Enquiry Form Card */
 .form-card {
+  width: 100%;
+  min-width: 0;
   background: var(--color-pure-white);
   color: var(--color-text-primary);
   border-radius: var(--radius-xl);
-  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
   box-shadow: var(--shadow-dark);
 }
 
 .form-card__title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: clamp(1.28rem, 2vw, 1.45rem);
   color: var(--color-deep-burgundy);
   margin-bottom: 0.35rem;
 }
@@ -2148,19 +2179,20 @@
   font-family: var(--font-ui);
   font-size: 0.875rem;
   color: var(--color-text-secondary);
-  margin-bottom: 1.65rem;
+  margin-bottom: 1.5rem;
 }
 
 .enquiry-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .form-field {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .form-field--full {
@@ -2169,8 +2201,9 @@
 
 .form-control {
   width: 100%;
-  min-height: 54px;
-  padding: 1.28rem 1rem 0.45rem;
+  min-width: 0;
+  min-height: 58px;
+  padding: 1.5rem 1rem 0.5rem;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-light);
@@ -2182,9 +2215,9 @@
 }
 
 textarea.form-control {
-  min-height: 98px;
+  min-height: 112px;
   resize: vertical;
-  padding-top: 1.45rem;
+  padding-top: 1.65rem;
 }
 
 select.form-control {
@@ -2205,18 +2238,24 @@ select.form-control {
 .form-label {
   position: absolute;
   left: 1rem;
-  top: 0.95rem;
+  right: 1rem;
+  top: 1.05rem;
   font-family: var(--font-ui);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
   color: var(--color-text-secondary);
   pointer-events: none;
   transition: transform 0.18s ease, font-size 0.18s ease, color 0.18s ease, top 0.18s ease;
 }
 
+select.form-control + .form-label {
+  right: 2.35rem;
+}
+
 .form-control:focus + .form-label,
 .form-control:not(:placeholder-shown) + .form-label,
 select.form-control + .form-label {
-  top: 0.4rem;
+  top: 0.42rem;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--color-royal-crimson);
@@ -2637,6 +2676,10 @@ select.form-control + .form-label {
   align-items: start;
 }
 
+.contact-grid > * {
+  min-width: 0;
+}
+
 .contact-info-list {
   display: flex;
   flex-direction: column;
@@ -2647,11 +2690,17 @@ select.form-control + .form-label {
 .contact-info-item {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1.2rem 1.3rem;
+  gap: 0.9rem;
+  padding: clamp(1rem, 3vw, 1.3rem);
   border-radius: var(--radius-md);
   background: var(--color-bg-light);
   border: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.contact-info-item > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .contact-info-item__icon {
@@ -2683,6 +2732,7 @@ select.form-control + .form-label {
   font-family: var(--font-ui);
   font-size: 0.93rem;
   color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .contact-info-item a:hover {
@@ -2691,9 +2741,16 @@ select.form-control + .form-label {
 
 .map-placeholder {
   border-radius: var(--radius-lg);
-  padding: 1.65rem;
+  padding: clamp(1.15rem, 3.5vw, 1.65rem);
   background: var(--color-soft-blush);
   border: 1px solid var(--color-border-strong);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.map-placeholder code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .map-embed-frame {
@@ -3006,7 +3063,7 @@ select.form-control + .form-label {
   .editorial-split,
   .contact-grid,
   .uni-empty {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero__visual {
@@ -3044,7 +3101,7 @@ select.form-control + .form-label {
   }
 
   .process-timeline {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     padding-top: 0;
     padding-left: 1.1rem;
@@ -3087,7 +3144,7 @@ select.form-control + .form-label {
   }
 
   .blog-card--featured {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3109,7 +3166,7 @@ select.form-control + .form-label {
   .blog-grid,
   .uni-grid,
   .destinations-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .services-bento .bento-tile:nth-child(n) {
@@ -3120,11 +3177,15 @@ select.form-control + .form-label {
   .about-highlights,
   .enquiry-form,
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-box {
+    width: 100%;
   }
 
   .testimonial-slide {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 1.5rem;
   }
 
@@ -3138,8 +3199,12 @@ select.form-control + .form-label {
     display: none;
   }
 
+  .page-hero h1 {
+    font-size: clamp(1.85rem, 6.5vw, 2.6rem);
+  }
+
   .value-strip__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .value-strip__item::before {
@@ -3160,8 +3225,25 @@ select.form-control + .form-label {
     padding-inline: 0;
   }
 
-  .hero__actions .btn {
+  .hero__actions .btn,
+  .uni-empty .btn,
+  .mbbs-actions .btn {
     width: 100%;
+  }
+
+  .btn--lg {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .filter-pill {
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.9rem;
+  }
+
+  .form-card,
+  .uni-empty {
+    border-radius: var(--radius-lg);
   }
 
   .about-media {

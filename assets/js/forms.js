@@ -355,7 +355,7 @@
 
         <div class="form-field form-field--full">
           <textarea class="form-control" id="${idPrefix}-msg" name="message" placeholder=" "></textarea>
-          <label class="form-label" for="${idPrefix}-msg">Questions or Preferred Counselling Time (Optional)</label>
+          <label class="form-label" for="${idPrefix}-msg">Message (Optional)</label>
         </div>
 
         <div class="form-consent">
